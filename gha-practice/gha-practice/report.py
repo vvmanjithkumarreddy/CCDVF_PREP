@@ -7,14 +7,16 @@ def parse_log(log):
     """Turn 'HH:MM text' lines into (time, text) pairs."""
     entries = []
     for line in log.splitlines():
-        time, text = line.split(" ")[:2]
+        if not line.strip():
+            continue
+        time, text = line.strip().split(" ", 1)
         entries.append((time, text))
     return entries
 
 
 def blockers(entries):
     """Return entries that are waiting on something."""
-    return [e for e in entries if "waiting" in e[1]]
+    return [e for e in entries if "waiting" in e[1].lower()]
 
 
 print(blockers(parse_log(LOG)))
